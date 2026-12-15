@@ -1,11 +1,53 @@
-*{box-sizing:border-box} :root{--ad-h:0px;--bg:#0e1330;--gold:#ffc83d;--purple:#7c5cff;--green:#2ee59d}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:#fff;overscroll-behavior:none;user-select:none;-webkit-user-select:none;touch-action:pan-y}
-button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}#app{height:100dvh;min-height:100%;display:flex;flex-direction:column;background:radial-gradient(ellipse at 20% 10%,#29346d 0,transparent 45%),linear-gradient(145deg,#0e1330,#1b2250);padding-top:env(safe-area-inset-top);position:relative}
-.topbar{height:64px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:8px}.brand{font-weight:900;letter-spacing:.8px;font-size:clamp(13px,3.6vw,18px)}.brand b{color:var(--gold)}.brand-mark{color:#ffca3a;margin-right:7px;font-size:22px}.icon-btn,.coins{background:#ffffff14;border:1px solid #ffffff24;color:#fff;border-radius:16px;min-width:44px;height:42px;display:grid;place-items:center;font-size:20px}.coins{display:flex;gap:7px;align-items:center;padding:0 12px;color:var(--gold);font-weight:900;font-size:15px}
-.screen{flex:1;min-height:0;overflow:auto;padding:12px 16px calc(22px + var(--ad-h) + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:16px;scrollbar-width:none}.screen::-webkit-scrollbar{display:none}
-.hero{text-align:center;margin:10px 0 2px}.hero h1{font-size:clamp(30px,8vw,48px);line-height:1;margin:8px 0;font-weight:950;letter-spacing:-1.5px}.hero p{color:#c5cbed;margin:8px 0}.primary,.secondary,.small-btn{border-radius:18px;font-weight:900;min-height:54px;padding:0 22px}.primary{background:linear-gradient(110deg,#ffc83d,#ff8a00);color:#281500;box-shadow:0 6px 0 #c25e00,0 12px 22px #0004}.primary:active{transform:translateY(4px);box-shadow:0 2px 0 #c25e00}.secondary,.small-btn{background:#303a78;color:#fff;border:1px solid #ffffff20}.primary.play{width:min(100%,360px);font-size:19px;letter-spacing:.6px}.mode-grid{width:100%;max-width:620px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mode-card{min-height:154px;padding:16px;border-radius:22px;background:linear-gradient(145deg,#ffffff1c,#ffffff09);border:1px solid #ffffff25;box-shadow:0 10px 25px #0002;text-align:left;color:white;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.mode-card:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:#ffffff0b;right:-28px;top:-25px}.mode-icon{font-size:28px}.mode-card strong{font-size:17px;font-weight:900}.mode-card small{color:#c6cbed;font-size:12px}.progress{height:6px;background:#ffffff20;border-radius:9px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#2ee59d,#a8ffcf);width:0}
-.section-title{width:100%;max-width:620px;font-size:20px;font-weight:900}.panel{width:100%;max-width:520px;padding:18px;border:1px solid #ffffff24;background:#ffffff10;border-radius:22px;box-shadow:0 12px 30px #0002}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.level-grid{width:100%;max-width:560px;display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.level-dot{aspect-ratio:1;border-radius:50%;background:#303a78;color:white;font-weight:900;border:1px solid #ffffff24}.level-dot.current{background:var(--gold);color:#2b1a00;box-shadow:0 0 0 5px #ffc83d30}.level-dot.locked{opacity:.35}.skin-grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px}.skin-card{border-radius:20px;background:#ffffff12;border:1px solid #ffffff24;padding:14px;min-width:0}.skin-preview{height:100px;display:flex;align-items:end;justify-content:center;gap:8px;padding-bottom:8px}.mini-tube{width:24px;height:78px;border:3px solid #ffffff9c;border-top:0;border-radius:0 0 12px 12px;display:flex;flex-direction:column-reverse;overflow:hidden;padding:2px}.mini-tube i{height:22%;border-radius:7px}
-.game-head{width:100%;max-width:650px;display:flex;justify-content:space-between;align-items:center;gap:8px}.game-title{text-align:center}.game-title strong{display:block;font-size:20px}.game-title small{color:#c5cbed}.board{width:100%;max-width:650px;min-height:250px;display:grid;grid-template-columns:repeat(6,minmax(34px,1fr));gap:clamp(7px,2.5vw,15px);align-content:center;justify-items:center;padding:18px 2px}.tube{width:min(100%,56px);height:clamp(130px,23vh,180px);border:3px solid #ffffffa8;border-top:0;border-radius:0 0 19px 19px;background:linear-gradient(90deg,#ffffff12,#ffffff02,#ffffff18);box-shadow:inset 4px 0 7px #fff1,0 8px 15px #0002;display:flex;flex-direction:column-reverse;justify-content:flex-start;padding:4px;gap:3px;position:relative;transition:transform .2s}.tube.selected{transform:translateY(-12px);border-color:var(--gold);filter:drop-shadow(0 0 8px #ffc83d88)}.tube.invalid{animation:shake .25s}.ball{width:100%;flex:1;min-height:0;border-radius:50%;box-shadow:inset -4px -5px 7px #0003,inset 3px 3px 5px #fff8,0 2px 3px #0004;position:relative}.ball:after{content:"";position:absolute;width:28%;height:20%;border-radius:50%;background:#fff9;top:13%;left:18%;transform:rotate(-35deg)}.ball.hidden{background:#353b62!important;display:grid;place-items:center;color:#fff;font-weight:900}.actionbar{width:100%;max-width:520px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.action{min-height:64px;border-radius:17px;background:#303a78;color:#fff;font-size:12px;font-weight:800;border:1px solid #ffffff20}.action b{display:block;font-size:19px;margin-bottom:3px}.timer{width:100%;max-width:600px;height:10px;border-radius:20px;background:#ffffff20;overflow:hidden}.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2ee59d,#ffc83d,#ff526c);transition:width .2s}
-.toast{position:fixed;left:50%;bottom:calc(24px + var(--ad-h) + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#fff;color:#172044;border-radius:14px;padding:12px 18px;font-weight:800;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
-.overlay{position:fixed;inset:0;background:#05091acc;display:grid;place-items:center;padding:20px;z-index:30}.dialog{width:min(100%,390px);background:linear-gradient(145deg,#29346d,#171e49);border:1px solid #ffffff30;border-radius:25px;padding:24px;text-align:center;box-shadow:0 25px 70px #0008}.dialog h2{font-size:27px;margin:4px 0 8px}.dialog p{color:#d0d5f2}.dialog .primary,.dialog .secondary{width:100%;margin-top:10px}.stars{font-size:34px;color:var(--gold);letter-spacing:5px}.ad-mock{position:fixed;inset:0;background:#111e;z-index:50;display:grid;place-items:center}.ad-box{background:#e7e7e7;color:#222;padding:30px;border-radius:18px;text-align:center;width:85%;max-width:340px}.banner-test{position:fixed;bottom:0;left:0;width:100%;height:60px;background:#777;color:#fff;display:grid;place-items:center;z-index:15;font-weight:800}
-@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}@media(max-width:380px){.screen{padding-left:12px;padding-right:12px}.mode-card{min-height:140px;padding:12px}.board{gap:6px}.tube{height:125px}.level-grid{gap:6px}}
+/* COLOR SORT MANIA - UI FIX
+   Copy this entire code and paste it at the VERY BOTTOM of style.css.
+   Do not delete your existing CSS.
+*/
+
+/* Keep the balls round instead of stretching them into tall ovals. */
+.tube {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 3px;
+}
+
+.ball {
+  box-sizing: border-box;
+  width: min(100%, 40px);
+  height: calc((100% - 18px) / 4);
+  flex: 0 0 calc((100% - 18px) / 4);
+  min-height: 0;
+  max-width: 100%;
+  align-self: center;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+}
+
+/* Hide the second coin counter in the gameplay header.
+   The main topbar coin counter remains visible. */
+.game-head > .coins {
+  display: none;
+}
+
+/* Small-phone spacing. */
+@media (max-width: 420px) {
+  .board {
+    gap: clamp(5px, 1.7vw, 9px);
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .tube {
+    width: min(100%, 52px);
+    height: clamp(132px, 22vh, 168px);
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .ball {
+    width: min(100%, 38px);
+    height: calc((100% - 18px) / 4);
+    flex-basis: calc((100% - 18px) / 4);
+  }
+}
