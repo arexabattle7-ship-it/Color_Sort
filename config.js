@@ -1,17 +1,14 @@
-/* All easy-to-change game settings live here. */
-window.CSM_CONFIG = {
-  GAME_NAME: "Color Sort Mania",
-  PRIVACY_URL: "https://example.github.io/privacy.html",
-  SAVE_KEY: "csm_save_v1",
-  ITEM_COLORS: ["#FF3B5C","#FF8A00","#FFD60A","#9BE564","#22C55E","#14B8A6","#22D3EE","#3B82F6","#6366F1","#A855F7","#F472B6","#A0522D"],
-  DIFFICULTY: [
-    { through: 5, colors: 3 }, { through: 10, colors: 4 },
-    { through: 20, colors: 5 }, { through: 35, colors: 6 },
-    { through: 50, colors: 7 }, { through: 75, colors: 8 },
-    { through: 100, colors: 9 }, { through: 150, colors: 10 },
-    { through: 250, colors: 11 }, { through: 1000, colors: 12 }
-  ],
-  COINS: { levelWin: 10, perStar: 5, daily: 50, secondSkin: 300, undoPack: 50, extraTube: 100 },
-  ADS: { adsEnabled: true, interstitialEvery: 3, interstitialMinGapSec: 90, firstInterstitialLevel: 3 },
-  VERSION: "1.0.0"
+// All easy-to-change settings live here.
+window.CFG={
+GAME_NAME:"Color Sort Mania",
+AUTHOR:"Claude (Anthropic)",
+VERSION:"1.0.0",
+MAX_LEVEL:10000,
+PRIVACY_URL:"https://example.github.io/privacy.html",
+ITEM_COLORS:["#FF3B5C","#FF8A00","#FFD60A","#9BE564","#22C55E","#14B8A6","#22D3EE","#3B82F6","#6366F1","#A855F7","#F472B6","#A0522D"],
+// difficulty table: level -> {colors, empty}; 3 colors at level 1 up to 12 colors
+difficulty:l=>({colors:Math.min(12,3+Math.floor((l-1)/4)),empty:2}),
+PRICES:{skin:300,undo:50,tube:100,hint:30,skip:150},
+REWARDS:{win:10,star:5,daily:50},
+AD:{adsEnabled:true,interstitialEvery:3,interstitialMinGapSec:90,firstInterstitialLevel:3}
 };
