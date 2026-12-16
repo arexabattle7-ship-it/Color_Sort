@@ -1,42 +1,28 @@
-# Color Sort Mania
+Color Sort Mania
 
-A mobile-first, offline color-sorting puzzle game built with plain HTML, CSS and JavaScript. No runtime CDN, remote images, fonts, analytics or API calls are used.
+Offline mobile puzzle game (plain HTML/CSS/JS, no build step, no internet needed). Created by Claude (Anthropic).
 
-## Game modes
-1. Classic Ball Sort — sort colored balls into matching tubes.
-2. Water Sort — same color-sorting puzzle presented as a liquid-sort mode.
-3. Mystery Sort — hidden balls are revealed as they reach the top.
-4. Time Rush — solve the puzzle before the countdown ends.
+Run
 
-Each mode includes two selectable visual skin names. The second skin can be unlocked with coins or a rewarded-ad preview.
+Open index.html in a browser, or enable GitHub Pages (Settings > Pages > main branch / root).
 
-## Upload to GitHub
-1. Create a new GitHub repository.
-2. Choose **Add file → Upload files**.
-3. Upload `index.html`, `style.css`, `config.js`, `game.js`, `README.md`, and `package.json` individually (or select all six together).
-4. Commit the files.
-5. To preview, enable GitHub Pages in repository Settings → Pages and select the main branch / root.
+Modes and skins
 
-## Android WebView and GameBridge
-The game reads `window.GameBridge` if the Android wrapper injects it before the page loads. It uses these methods only:
-- `showBanner()`, `hideBanner()`
-- `showInterstitial()` — awaited between levels only
-- `showRewarded()` — reward is granted only when it resolves `true`
-- `exitApp()`
+1. Classic Ball Sort: Glossy Marbles (free), Candy Pop
+2. Water Sort: Neon Lab (free), Fresh Juice
+3. Mystery Sort: Royal Gems (free), Galaxy Orbs
+4. Time Rush: Arcade Neon (free), Gold Rush
 
-It listens for `gamebridge:banner`, `gamebridge:back`, `gamebridge:pause`, and `gamebridge:resume`. If no native bridge exists, a browser-preview mock bridge is created. The mock shows a test banner and test ad overlays; it is not a real ad SDK.
+Second skin of each mode: 300 coins or one rewarded ad.
 
-## Change settings
-Edit `config.js`:
-- `GAME_NAME`, `PRIVACY_URL`
-- `ITEM_COLORS`
-- `DIFFICULTY`
-- `COINS`
-- `ADS`
+Ads: window.GameBridge
 
-Progress is stored locally in `localStorage` under `csm_save_v1`.
+Used only in game.js: banner on Home (showBanner), interstitial after NEXT (showInterstitial, next()), rewarded via watch() (showRewarded), exitApp in the Exit dialog. Events handled: gamebridge:banner, gamebridge:back, gamebridge:pause, gamebridge:resume. In a normal browser a mock bridge shows test ads. The Android wrapper injects the real bridge before the game loads.
 
-## Notes
-- Open `index.html` directly for a quick browser preview.
-- No external assets are required.
-- The supplied mock bridge is for browser preview only. A real Android wrapper must provide the documented bridge and integrate AdMob natively.
+Settings
+
+Edit config.js (MAX_LEVEL = 10000 levels per mode): name, author, privacy URL, item colors, difficulty table, coin prices, ad defaults.
+
+Files
+
+index.html, style.css, config.js, game.js, README.md
