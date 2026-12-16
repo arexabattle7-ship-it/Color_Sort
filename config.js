@@ -10,5 +10,12 @@ ITEM_COLORS:["#FF3B5C","#FF8A00","#FFD60A","#9BE564","#22C55E","#14B8A6","#22D3E
 difficulty:l=>({colors:Math.min(12,3+Math.floor((l-1)/4)),empty:2}),
 PRICES:{skin:300,undo:50,tube:100,hint:30,skip:150},
 REWARDS:{win:10,star:5,daily:50},
+// AdMob IDs: used by the ANDROID WRAPPER (not by this web code). The game only talks to window.GameBridge.
+ADMOB:{
+appId:"ca-app-pub-9345663212016985~1004597387",
+banner:"ca-app-pub-9345663212016985/7128995916",
+interstitial:"ca-app-pub-9345663212016985/4556829580",
+rewarded:"ca-app-pub-9345663212016985/1930666248"
+},
 AD:{adsEnabled:true,interstitialEvery:3,interstitialMinGapSec:90,firstInterstitialLevel:3}
 };
