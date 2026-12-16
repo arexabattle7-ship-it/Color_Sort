@@ -26,3 +26,7 @@ Edit config.js (MAX_LEVEL = 10000 levels per mode): name, author, privacy URL, i
 Files
 
 index.html, style.css, config.js, game.js, README.md
+
+AdMob IDs
+
+Stored in config.js under ADMOB for the Android wrapper. Put the App ID in AndroidManifest.xml and load the three unit IDs inside the wrapper's GameBridge. The web game never calls AdMob directly.
