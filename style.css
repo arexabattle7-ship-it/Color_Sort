@@ -1,9 +1,7 @@
-/* COLOR SORT MANIA - UI FIX
-   Copy this entire code and paste it at the VERY BOTTOM of style.css.
-   Do not delete your existing CSS.
-*/
 
-/* Keep the balls round instead of stretching them into tall ovals. */
+/* COLOR SORT MANIA - BALL & TUBE UI FIX */
+
+/* Keep balls round instead of stretching */
 .tube {
   display: flex;
   flex-direction: column-reverse;
@@ -14,40 +12,25 @@
 
 .ball {
   box-sizing: border-box;
-  width: min(100%, 40px);
-  height: calc((100% - 18px) / 4);
-  flex: 0 0 calc((100% - 18px) / 4);
-  min-height: 0;
-  max-width: 100%;
-  align-self: center;
+  width: min(52px, 90%);
   aspect-ratio: 1 / 1;
+  height: auto;
+  flex: 0 0 auto;
   border-radius: 50%;
+  overflow: hidden;
 }
 
-/* Hide the second coin counter in the gameplay header.
-   The main topbar coin counter remains visible. */
-.game-head > .coins {
-  display: none;
+/* Keep tube shape correct */
+.tube {
+  min-width: 0;
+  overflow: visible;
 }
 
-/* Small-phone spacing. */
-@media (max-width: 420px) {
-  .board {
-    gap: clamp(5px, 1.7vw, 9px);
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  .tube {
-    width: min(100%, 52px);
-    height: clamp(132px, 22vh, 168px);
-    padding: 3px;
-    gap: 3px;
-  }
-
-  .ball {
-    width: min(100%, 38px);
-    height: calc((100% - 18px) / 4);
-    flex-basis: calc((100% - 18px) / 4);
-  }
+/* Prevent balls from stretching */
+.ball-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
 }
