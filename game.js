@@ -47,13 +47,13 @@ async function watch(){if(!ads())return false;let ok=false;try{ok=await GB.showR
 function buy(title,price,fn){const b=[];if(ads())b.push([IC.tv.replace('<svg','<svg width="20" height="20"')+' Watch ad',async()=>{if(await watch())fn()},'ad']);b.push([`Use ${coin(price)}`,()=>{if(S.coins>=price){S.coins-=price;save();fn()}else toast('Not enough coins')},'pri']);b.push(['Cancel',()=>{}]);dlg(title,b)}
 function show(n,cls=''){scr=n;$('#app').className=cls}
 // ---------- screens ----------
-function home(){clearInterval(timer);G=null;show('home');if(!bannerOn){bannerOn=true;GB.showBanner()}
+function home(){if(window.TN&&TN.active)TN.quit();clearInterval(timer);G=null;show('home');if(!bannerOn){bannerOn=true;GB.showBanner()}
 $('#app').innerHTML=`<div class="top"><button class="ib" id="gear">${IC.gear}</button><div class="pill">${coin(S.coins)}</div><button class="ib" id="gift">${IC.gift}</button></div>
 <h1 class="logo">${C.GAME_NAME.toUpperCase().replace(' SORT','<br>SORT')}</h1><button class="btn pri big" id="play">PLAY</button>
 <div class="grid">${MODES.map((m,i)=>`<div class="card" data-m="${i}"><div class="pv s${i}${S.skin[i]}">${[0,1,2].map(c=>`<i class="b" style="--c:${C.ITEM_COLORS[c*4]}"></i>`).join('')}</div><b>${m[0]}</b><small>Level ${S.lvl[i]}</small><div class="bar"><i style="width:${Math.min(100,S.lvl[i]/(C.MAX_LEVEL/100))}%"></i></div><button class="sk" data-s="${i}">Skins</button></div>`).join('')}</div>
 <p class="cr">Created by ${C.AUTHOR} · v${C.VERSION}</p>`;
 $('#gear').onclick=settings;$('#gift').onclick=daily;$('#play').onclick=()=>play(S.last);
-$('.grid').onclick=e=>{const s=e.target.closest('[data-s]');if(s)return skins(+s.dataset.s);const c=e.target.closest('.card');if(c)play(+c.dataset.m)}}
+$('.grid').onclick=e=>{const s=e.target.closest('[data-s]');if(s)return skins(+s.dataset.s);const c=e.target.closest('.card');if(c)play(+c.dataset.m)};if(window.TN)TN.homeHook()}
 function splash(){show('splash');$('#app').innerHTML=`<div style="margin:auto;text-align:center"><div class="pv s00" style="width:120px;margin:0 auto 16px;height:120px;border-radius:20px;align-items:flex-end">${[0,3,7].map((c,i)=>`<i class="b" style="--c:${C.ITEM_COLORS[c]};animation:pop .6s ${i*.2}s both;--bs:30px"></i>`).join('')}</div><h1 class="logo">${C.GAME_NAME.toUpperCase()}</h1></div>`;setTimeout(home,1200)}
 function daily(){const t=new Date().toDateString();if(S.daily==t)return toast('Come back tomorrow');const a=C.REWARDS.daily,get=n=>{S.coins+=n;S.daily=t;save();sfx('coin');home();toast('+'+n+' coins')};const b=[['Claim +'+a,()=>get(a),'pri']];if(ads())b.unshift([IC.tv.replace('<svg','<svg width="20" height="20"')+' Watch ad: x3',async()=>{if(await watch())get(a*3)},'ad']);dlg('Daily reward',b)}
 function settings(){const row=(k,l)=>`<div class="row">${l}<button class="sw ${S.set[k]?'on':''}" data-k="${k}"></button></div>`;
@@ -64,13 +64,13 @@ d.onclick=async e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=+b
 // ---------- game ----------
 const snap=()=>JSON.stringify({t:G.t,r:G.r});
 function play(m,l){S.last=m;save();clearInterval(timer);cd();l=l||S.lvl[m];const g=gen(m,l),n=g.t.length;
-G={m,l,t:g.t.map(x=>x.slice()),r:g.t.map(x=>x.map((_,k)=>k==x.length-1)),sel:-1,moves:0,undo:5,hist:[],extra:0,par:g.par,time:45+C.difficulty(l).colors*5,combo:0,lastDone:0,pop:-1,shake:-1,won:false,lost:false,hintP:null};G.t0=G.time;
+G={m,l,t:g.t.map(x=>x.slice()),r:g.t.map(x=>x.map((_,k)=>k==x.length-1)),sel:-1,moves:0,undo:5,hist:[],extra:0,par:g.par,time:45+C.difficulty(l).colors*5,combo:0,lastDone:0,pop:-1,shake:-1,won:false,lost:false,hintP:null};G.t0=G.time;if(window.TN&&TN.active)G.time=G.t0=TN.cur.time;
 show('game','s'+m+S.skin[m]);
-$('#app').innerHTML=`<div class="top"><button class="ib" id="bk">${IC.back}</button><div class="ttl"><b>Level ${l}</b><small>${MODES[m][0]}</small></div><div class="pill">${coin(S.coins)}</div></div>${m==3?'<div class="tbar"><i id="tb" style="width:100%"></i></div>':''}<div id="board" class="board" data-w="${m==1?1:0}"></div>
+$('#app').innerHTML=`<div class="top"><button class="ib" id="bk">${IC.back}</button><div class="ttl"><b>Level ${l}</b><small>${MODES[m][0]}</small></div><div class="pill">${coin(S.coins)}</div></div>${m==3||(window.TN&&TN.active)?'<div class="tbar"><i id="tb" style="width:100%"></i></div>':''}<div id="board" class="board" data-w="${m==1?1:0}"></div>
 <div class="acts"><button class="ab" id="u">${IC.undo}Undo <span id="uc"></span></button><button class="ab" id="r">${IC.rs}Restart</button><button class="ab" id="h">${IC.bulb}Hint</button><button class="ab" id="x">${IC.tube}+Tube</button></div>`;
 $('#bk').onclick=home;$('#u').onclick=undo;$('#r').onclick=()=>play(m,l);$('#h').onclick=hint;$('#x').onclick=extra;
 $('#board').onpointerdown=e=>{const t=e.target.closest('.tube');if(t)tap(+t.dataset.i)};
-if(m==3)timer=setInterval(()=>{if(paused||G.won||G.lost)return;G.time-=.1;$('#tb').style.width=Math.max(0,G.time/G.t0*100)+'%';if(G.time<=0)lose()},100);draw()}
+if(m==3||(window.TN&&TN.active))timer=setInterval(()=>{if(paused||G.won||G.lost)return;if(window.TN&&TN.active)G.time=TN.left();else G.time-=.1;$('#tb').style.width=Math.max(0,G.time/G.t0*100)+'%';if(G.time<=0)lose()},100);draw()}
 function draw(){const b=$('#board');if(!b)return;const n=G.t.length,per=n>6?Math.ceil(n/2):n,tw=Math.max(34,Math.min(64,Math.floor((innerWidth-28)/per)-12)),bs=tw-14;R.style.setProperty('--bs',bs+'px');
 b.innerHTML=G.t.map((t,i)=>`<div class="tube${G.sel==i?' sel':''}${full(t)?' done':''}${G.shake==i?' shake':''}${G.hintP&&G.hintP.includes(i)?' hint':''}" data-i="${i}" style="width:${tw}px">`+t.map((c,k)=>{const top=k==t.length-1,hid=G.m==2&&!G.r[i][k];return`<div class="b${hid?' hid':''}${G.sel==i&&top&&G.m!=1?' up':''}${G.pop==i&&top?' pop':''}" style="--c:${C.ITEM_COLORS[c]}">${hid?'?':S.set.cb?SYM[c]:''}</div>`}).join('')+'</div>').join('');
 G.shake=-1;G.pop=-1;$('#uc').textContent='('+G.undo+')'}
@@ -85,12 +85,12 @@ draw();check()}
 function canMove(){const t=G.t,w=G.m==1;for(let i=0;i<t.length;i++){if(!t[i].length||full(t[i]))continue;const u=t[i].every(x=>x==t[i][0]);for(let j=0;j<t.length;j++)if(i!=j&&mv(t,i,j,w)&&!(u&&!t[j].length))return true}return false}
 function check(){if(G.t.every(x=>!x.length||full(x)))return win();if(!canMove())dlg('No moves left!',[['Undo',undo,'pri'],['+Tube',extra],['Restart',()=>play(G.m,G.l)]])}
 function undo(){if(G.won||G.lost)return;if(!G.hist.length)return toast('Nothing to undo');if(G.undo<=0)return buy('Out of undos: +5',C.PRICES.undo,()=>{G.undo+=5;draw()});const s=JSON.parse(G.hist.pop());G.t=s.t;G.r=s.r;G.undo--;G.sel=-1;G.moves=Math.max(0,G.moves-1);draw()}
-function extra(){if(G.won||G.lost)return;if(G.extra)return toast('Already used this level');buy('Add one empty tube',C.PRICES.tube,()=>{G.t.push([]);G.r.push([]);G.extra=1;draw()})}
-function hint(){if(G.won||G.lost)return;buy('Show a hint',C.PRICES.hint,()=>{const p=solve(G.t,G.m==1);if(p&&p.length){G.hintP=p[0];G.sel=-1;draw()}else toast('No hint available')})}
-function lose(){G.lost=true;clearInterval(timer);const b=[['Retry',()=>play(G.m,G.l),'pri']];if(ads())b.unshift([IC.tv.replace('<svg','<svg width="20" height="20"')+' Watch ad: +15 s',async()=>{if(await watch()){G.time+=15;G.lost=false;play2()}else lose2()},'ad']);dlg("Time's up!",b)}
+function extra(){if(G.won||G.lost)return;if(window.TN&&TN.active)return toast('Not allowed in tournament');if(G.extra)return toast('Already used this level');buy('Add one empty tube',C.PRICES.tube,()=>{G.t.push([]);G.r.push([]);G.extra=1;draw()})}
+function hint(){if(G.won||G.lost)return;if(window.TN&&TN.active)return toast('Not allowed in tournament');buy('Show a hint',C.PRICES.hint,()=>{const p=solve(G.t,G.m==1);if(p&&p.length){G.hintP=p[0];G.sel=-1;draw()}else toast('No hint available')})}
+function lose(){G.lost=true;clearInterval(timer);if(window.TN&&TN.active)return TN.done(G,true);const b=[['Retry',()=>play(G.m,G.l),'pri']];if(ads())b.unshift([IC.tv.replace('<svg','<svg width="20" height="20"')+' Watch ad: +15 s',async()=>{if(await watch()){G.time+=15;G.lost=false;play2()}else lose2()},'ad']);dlg("Time's up!",b)}
 function lose2(){G.lost=true;lose()}
 function play2(){const g=G;play(g.m,g.l);G.t=g.t;G.r=g.r;G.moves=g.moves;G.hist=g.hist;G.undo=g.undo;G.extra=g.extra;G.time=g.time;draw()}
-function win(){G.won=true;clearInterval(timer);let st;if(G.m==3)st=G.time>G.t0*.5?3:G.time>G.t0*.2?2:1;else{const q=G.moves/G.par;st=q<=1.3?3:q<=1.8?2:1}
+function win(){G.won=true;clearInterval(timer);if(window.TN&&TN.active)return TN.done(G,false);let st;if(G.m==3)st=G.time>G.t0*.5?3:G.time>G.t0*.2?2:1;else{const q=G.moves/G.par;st=q<=1.3?3:q<=1.8?2:1}
 const pr=S.stars[G.m][G.l]||0;S.stars[G.m][G.l]=Math.max(pr,st);const earn=C.REWARDS.win+C.REWARDS.star*st;S.coins+=earn;if(S.lvl[G.m]==G.l)S.lvl[G.m]++;wins++;save();sfx('win');vib([30,40,30]);
 for(let i=0;i<40;i++){const c=D.createElement('i');c.className='cf';c.style.cssText=`left:${Math.random()*100}vw;background:${C.ITEM_COLORS[i%12]};animation-delay:${Math.random()*.6}s`;D.body.append(c);setTimeout(()=>c.remove(),3200)}
 const m=G.m,l=G.l,b=[['NEXT',next,'pri']];if(ads())b.push([IC.tv.replace('<svg','<svg width="20" height="20"')+' Watch ad: x2 coins',async()=>{if(await watch()){S.coins+=earn;save();toast('+'+earn+' coins');win2(st,earn,true)}else win2(st,earn,false)},'ad']);b.push(['Replay',()=>play(m,l)]);
@@ -104,5 +104,6 @@ function pause(v){paused=v;if(AC)v?AC.suspend():AC.resume();music()}
 addEventListener('gamebridge:pause',()=>pause(true));addEventListener('gamebridge:resume',()=>pause(false));D.addEventListener('visibilitychange',()=>pause(D.hidden));
 addEventListener('gamebridge:back',()=>{if(dl)return cd();if(scr=='game')return home();if(scr=='home')dlg('Exit game?',[['Yes',()=>GB.exitApp(),'pri'],['No',()=>{}]])});
 D.addEventListener('contextmenu',e=>e.preventDefault());
+window.CSM={get S(){return S},save,dlg,toast,coin,home,play,$};
 splash();
 })();
