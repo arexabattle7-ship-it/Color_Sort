@@ -3,6 +3,7 @@ window.CFG={
 GAME_NAME:"Color Sort Mania",
 AUTHOR:"Claude (Anthropic)",
 VERSION:"1.0.0",
+ADMIN_PASS:"admin123", // first admin password, change it inside the Admin panel
 MAX_LEVEL:10000,
 PRIVACY_URL:"https://example.github.io/privacy.html",
 ITEM_COLORS:["#FF3B5C","#FF8A00","#FFD60A","#9BE564","#22C55E","#14B8A6","#22D3EE","#3B82F6","#6366F1","#A855F7","#F472B6","#A0522D"],
