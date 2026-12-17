@@ -14,7 +14,7 @@ REWARDS:{win:10,star:5,daily:50},
 // AdMob IDs: used by the ANDROID WRAPPER (not by this web code). The game only talks to window.GameBridge.
 ADMOB:{
 appId:"ca-app-pub-9345663212016985~1004597387",
-banner:"ca-app-pub-9345663212016985/7128995916",
+banner:"ca-app-pub-9345663212cg016985/7128995916",
 interstitial:"ca-app-pub-9345663212016985/4556829580",
 rewarded:"ca-app-pub-9345663212016985/1930666248"
 },
