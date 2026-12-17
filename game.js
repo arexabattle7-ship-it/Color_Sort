@@ -10,7 +10,7 @@ let S;try{S=JSON.parse(localStorage.getItem('csm_save_v1'));if(!S||!Array.isArra
 const save=()=>{try{localStorage.setItem('csm_save_v1',JSON.stringify(S))}catch(e){}};
 // ---------- bridge ----------
 function ovl(t,sec,rew){return new Promise(res=>{const o=D.createElement('div');o.className='mockad';o.innerHTML=`<h2>${t}</h2><p></p><button class="btn sec">Close</button>`;const p=$('p',o),b=$('button',o);let s=sec,iv;const done=v=>{clearInterval(iv);o.remove();res(v)};b.style.visibility=rew?'visible':'hidden';b.onclick=()=>done(false);const tick=()=>{p.textContent=s>0?(rew?'Reward in ':'Close in ')+s+'s':'';if(s<=0){if(rew)done(true);else b.style.visibility='visible'}s--};iv=setInterval(tick,1000);tick();D.body.append(o)})}
-function mock(){const bar=D.createElement('div');bar.className='mockbar';bar.textContent='Test Banner Ad';D.body.append(bar);
+function mock(){const bar=Dgs.createElement('div');bar.className='mockbar';bar.textContent='Test Banner Ad';D.body.append(bar);
 return{isNative:false,config:Object.assign({},C.AD),showBanner(){bar.style.display='grid';R.style.setProperty('--ad-h','60px')},hideBanner(){bar.style.display='none';R.style.setProperty('--ad-h','0px')},showInterstitial:()=>ovl('Test Interstitial Ad',2,false).then(()=>{}),showRewarded:()=>ovl('Test Rewarded Ad',3,true),exitApp(){}}}
 if(!window.GameBridge)window.GameBridge=mock();
 const GB=window.GameBridge,ads=()=>!!GB.config.adsEnabled;
